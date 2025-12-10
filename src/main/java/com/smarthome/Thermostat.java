@@ -1,44 +1,42 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.smarthome;
 
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
 
-public class Thermostat extends SmartDevice implements EnergyConsumer, Schedulable {
+public class Thermostat extends SmartDevice implements Schedulable, EnergyConsumer {
     private double temperature;
-    private boolean heatingOn;
-    private final List<ScheduledItem> schedule = new ArrayList<>();
 
-    public Thermostat(String id, String name, double temp) {
-        super(id, name);
-        this.temperature = temp;
-        this.heatingOn = false;
+    public Thermostat(String name, double temperature) {
+        super(name);
+        this.temperature = temperature;
     }
 
-    public void setTemperature(double t) { this.temperature = t; }
+    public void setTemperature(double t) { temperature = t; }
+    public double getTemperature() { return temperature; }
+
+    @Override public String getDeviceType() { return "Thermostat"; }
 
     @Override
-    public void turnOn() { heatingOn = true; isOn = true; }
+    public String getDetails() {
+        if (!isOn()) return "Status: OFF";
+        return String.format("Temp: %.1f°C, Status: ON", temperature);
+    }
 
     @Override
-    public void turnOff() { heatingOn = false; isOn = false; }
+    public void scheduleAt(LocalDateTime time) {
+        // placeholder for scheduling
+        System.out.println(getName() + " scheduled at " + time);
+    }
 
     @Override
-    public String getStatus() { return String.format("ON=%s, heating=%s, temp=%.1f°C", isOn, heatingOn, temperature); }
+    public double getCurrentPowerConsumption() {
+        if (!isOn()) return 0.0;
+        return 10.0 + 0.7 * temperature; // example consumption model
+    }
 
     @Override
-    public double getCurrentConsumption() { return heatingOn ? 1500.0 : 0.0; }
-
-    @Override
-    public void schedule(LocalDateTime time, Runnable action) { schedule.add(new ScheduledItem(time, action)); }
-
-    @Override
-    public List<ScheduledItem> getSchedule() { return Collections.unmodifiableList(schedule); }
+    public String toString() {
+        if (!isOn()) return getName() + " (OFF)";
+        return String.format("%s (%.1f°C, ON)", getName(), temperature);
+    }
 }
-
 

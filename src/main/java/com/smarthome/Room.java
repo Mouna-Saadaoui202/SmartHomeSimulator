@@ -1,27 +1,29 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.smarthome;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 public class Room {
+    private final String id;
     private String name;
     private final List<SmartDevice> devices = new ArrayList<>();
 
-    public Room(String name) { this.name = name; }
-    public void addDevice(SmartDevice device) { devices.add(device); }
-    public void removeDevice(SmartDevice device) { devices.remove(device); }
-    public List<SmartDevice> getDevices() { return devices; }
-    public String getName() { return name; }
+    public Room(String id, String name){ this.id = id; this.name = name; }
+    public String getId(){ return id; }
+    public String getName(){ return name; }
+    public void setName(String name){ this.name = name; }
 
-    public SmartDevice findDeviceById(String id) throws DeviceNotFoundException {
-        for (SmartDevice device : devices) {
-            if (device.getId().equals(id)) return device;
-        }
-        throw new DeviceNotFoundException("Device with ID " + id + " not found in room " + name);
+    public void addDevice(SmartDevice d){ devices.add(d); }
+    public boolean removeDevice(String deviceId){ return devices.removeIf(d -> d.getId().equals(deviceId)); }
+    public List<SmartDevice> getDevices(){ return Collections.unmodifiableList(devices); }
+
+    public Optional<SmartDevice> findDeviceById(String deviceId){
+        return devices.stream().filter(d -> d.getId().equals(deviceId)).findFirst();
+    }
+
+    @Override
+    public String toString() {
+        return getName();
     }
 }
+
 

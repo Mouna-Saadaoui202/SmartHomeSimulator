@@ -3,13 +3,8 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Interface.java to edit this template
  */
 package com.smarthome;
-
-/**
- *
- * @author moona
- */
 public interface Controllable {
     void turnOn();
     void turnOff();
+    String getStatus();
 }
-
