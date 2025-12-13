@@ -9,4 +9,4 @@ public class Home {
     public boolean removeRoom(String roomId) { return rooms.removeIf(r -> r.getId().equals(roomId)); }
     public List<Room> getRooms() { return Collections.unmodifiableList(rooms); }
 }
-
+ 
