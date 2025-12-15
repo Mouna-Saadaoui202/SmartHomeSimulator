@@ -36,7 +36,7 @@ public abstract class SmartDevice {
         return on; 
     }
 
-    // ---------- REQUIRED BY PROJECT ----------
+    
     public String getStatus() {
         return on ? "ON" : "OFF";
     }
@@ -45,7 +45,7 @@ public abstract class SmartDevice {
     public abstract String getDeviceType();
     public abstract String getDetails();
 
-    // ---------- Display in UI (fixes @445e issue) ----------
+ 
     @Override
     public String toString() {
         return name + " [" + getDeviceType() + " - " + getStatus() + "]";
